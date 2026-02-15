@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Request {{status}}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4CAF50;
+        }
+        .header.rejected {
+            border-bottom-color: #f44336;
+        }
+        .header h1 {
+            color: #4CAF50;
+            margin: 0;
+        }
+        .header.rejected h1 {
+            color: #f44336;
+        }
+        .content {
+            padding: 30px 0;
+        }
+        .info-box {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            color: #666;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #0b7dda;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-approved {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .status-rejected {
+            background-color: #f44336;
+            color: white;
+        }
+        .comments-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header {{#if rejected}}rejected{{/if}}">
+            <h1>{{#if rejected}}❌{{else}}✅{{/if}} Leave Request {{status}}</h1>
+        </div>
+        
+        <div class="content">
+            <h2>Hello {{employeeName}},</h2>
+            
+            <p>Your leave request has been <span class="status-badge {{#if rejected}}status-rejected{{else}}status-approved{{/if}}">{{status}}</span></p>
+            
+            <div class="info-box">
+                <h3>Leave Request Details:</h3>
+                
+                <div class="info-row">
+                    <span class="label">Leave Type:</span>
+                    <span>{{leaveType}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Start Date:</span>
+                    <span>{{startDate}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">End Date:</span>
+                    <span>{{endDate}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Total Days:</span>
+                    <span>{{totalDays}} {{#if isHalfDay}}(Half Day){{/if}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Reason:</span>
+                    <span>{{reason}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">{{#if rejected}}Rejected By:{{else}}Approved By:{{/if}}</span>
+                    <span>{{approverName}}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Date:</span>
+                    <span>{{actionDate}}</span>
+                </div>
+            </div>
+            
+            {{#if comments}}
+            <div class="comments-box">
+                <strong>Comments from {{approverName}}:</strong>
+                <p>{{comments}}</p>
+            </div>
+            {{/if}}
+            
+            <div style="text-align: center;">
+                <a href="{{dashboardLink}}" class="button">View in Dashboard</a>
+            </div>
+            
+            {{#unless rejected}}
+            <p><strong>Important Reminders:</strong></p>
+            <ul>
+                <li>Ensure all handover tasks are completed before your leave</li>
+                <li>Set an out-of-office email response</li>
+                <li>Inform your team members about your leave</li>
+                <li>Keep your emergency contact information updated</li>
+            </ul>
+            {{/unless}}
+            
+            {{#if rejected}}
+            <p>If you have any questions about this decision or would like to discuss alternative dates, please contact your manager or HR department.</p>
+            {{/if}}
+            
+            <p>Best regards,<br>
+            <strong>HRMS Team</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated email. Please do not reply to this message.</p>
+            <p>&copy; 2026 HRMS. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

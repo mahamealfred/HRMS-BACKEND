@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Payslip is Ready</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #FF9800;
+        }
+        .header h1 {
+            color: #FF9800;
+            margin: 0;
+        }
+        .content {
+            padding: 30px 0;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #FF9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .button:hover {
+            background-color: #F57C00;
+        }
+        .summary-box {
+            background-color: white;
+            border: 2px solid #FF9800;
+            border-radius: 5px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .amount-row.total {
+            border-top: 2px solid #FF9800;
+            border-bottom: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #FF9800;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .confidential {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Your Payslip is Ready</h1>
+        </div>
+        
+        <div class="content">
+            <h2>Hello {{employeeName}},</h2>
+            
+            <p>Your payslip for <strong>{{payPeriod}}</strong> is now available.</p>
+            
+            <div class="summary-box">
+                <h3>Payment Summary:</h3>
+                
+                <div class="amount-row">
+                    <span>Gross Salary:</span>
+                    <span><strong>${{grossSalary}}</strong></span>
+                </div>
+                
+                <div class="amount-row">
+                    <span>Total Deductions:</span>
+                    <span><strong>${{totalDeductions}}</strong></span>
+                </div>
+                
+                <div class="amount-row total">
+                    <span>Net Payment:</span>
+                    <span>${{netSalary}}</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="{{downloadLink}}" class="button">Download Payslip (PDF)</a>
+            </div>
+            
+            <div class="confidential">
+                <strong>⚠️ Confidential Document:</strong> This payslip contains confidential salary information. Please keep it secure and do not share it with unauthorized persons.
+            </div>
+            
+            <p><strong>Payment Details:</strong></p>
+            <ul>
+                <li><strong>Payment Date:</strong> {{paymentDate}}</li>
+                <li><strong>Payment Method:</strong> {{paymentMethod}}</li>
+                <li><strong>Reference Number:</strong> {{referenceNumber}}</li>
+            </ul>
+            
+            <p>Your salary will be credited to your registered bank account within the next 1-2 business days.</p>
+            
+            <p>If you have any questions about your payslip or notice any discrepancies, please contact the Finance department.</p>
+            
+            <p>Best regards,<br>
+            <strong>HRMS Finance Team</strong></p>
+        </div>
+        
+        <div class="footer">
+            <p>This is an automated email. Please do not reply to this message.</p>
+            <p>&copy; 2026 HRMS. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

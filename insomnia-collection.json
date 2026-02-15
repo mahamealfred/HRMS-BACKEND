@@ -1,0 +1,2798 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-02-15T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_hrms",
+      "_type": "workspace",
+      "name": "HRMS Backend API",
+      "description": "Human Resource Management System API Collection with comprehensive examples",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:5000",
+        "token": "your-jwt-token-here",
+        "refresh_token": "your-refresh-token-here",
+        "user_id": "user-id-here",
+        "employee_id": "employee-id-here",
+        "leave_id": "leave-request-id-here",
+        "payroll_id": "payroll-id-here"
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url", "token", "refresh_token", "user_id", "employee_id", "leave_id", "payroll_id"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "folder_auth",
+      "_type": "request_group",
+      "name": "Authentication",
+      "description": "Auth endpoints for user authentication and account management",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "name": "Register",
+      "description": "Register a new user account\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Registration successful\",\n  \"data\": {\n    \"user\": {\n      \"id\": \"user-uuid\",\n      \"email\": \"john.doe@company.com\",\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"role\": \"EMPLOYEE\"\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/auth/register",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"john.doe@company.com\",\n  \"password\": \"SecurePass123!\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"role\": \"EMPLOYEE\",\n  \"phone\": \"+1234567890\",\n  \"dateOfBirth\": \"1990-05-15\",\n  \"address\": \"123 Main Street, City, State 12345\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "name": "Login",
+      "description": "Login with email and password\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Login successful\",\n  \"data\": {\n    \"user\": {\n      \"id\": \"user-uuid\",\n      \"email\": \"john.doe@company.com\",\n      \"role\": \"EMPLOYEE\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"refreshToken\": \"refresh-token-string\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/auth/login",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"john.doe@company.com\",\n  \"password\": \"SecurePass123!\",\n  \"rememberMe\": true\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_refresh_token",
+      "_type": "request",
+      "name": "Refresh Token",
+      "description": "Refresh access token using refresh token\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"token\": \"new-jwt-token\",\n    \"refreshToken\": \"new-refresh-token\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/auth/refresh-token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"refreshToken\": \"{{ _.refresh_token }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_forgot_password",
+      "_type": "request",
+      "name": "Forgot Password",
+      "description": "Request password reset email\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Password reset email sent\"\n}",
+      "url": "{{ _.base_url }}/api/auth/forgot-password",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"john.doe@company.com\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_reset_password",
+      "_type": "request",
+      "name": "Reset Password",
+      "description": "Reset password with token from email\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Password reset successful\"\n}",
+      "url": "{{ _.base_url }}/api/auth/reset-password",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.reset-token\",\n  \"newPassword\": \"NewSecurePass123!\",\n  \"confirmPassword\": \"NewSecurePass123!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_verify_email",
+      "_type": "request",
+      "name": "Verify Email",
+      "description": "Verify email address with token from email\n\nExample URL:\n/api/auth/verify-email/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Email verified successfully\"\n}",
+      "url": "{{ _.base_url }}/api/auth/verify-email/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.verification-token",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_logout",
+      "_type": "request",
+      "name": "Logout",
+      "description": "Logout current user and invalidate tokens\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Logout successful\"\n}",
+      "url": "{{ _.base_url }}/api/auth/logout",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_change_password",
+      "_type": "request",
+      "name": "Change Password",
+      "description": "Change password for authenticated user\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Password changed successfully\"\n}",
+      "url": "{{ _.base_url }}/api/auth/change-password",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"currentPassword\": \"SecurePass123!\",\n  \"newPassword\": \"NewSecurePass456!\",\n  \"confirmPassword\": \"NewSecurePass456!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "req_get_profile",
+      "_type": "request",
+      "name": "Get Profile",
+      "description": "Get current user profile\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"user-uuid\",\n    \"email\": \"john.doe@company.com\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"role\": \"EMPLOYEE\",\n    \"phone\": \"+1234567890\",\n    \"employee\": {\n      \"id\": \"emp-uuid\",\n      \"employeeCode\": \"EMP001\",\n      \"department\": \"Engineering\",\n      \"position\": \"Software Developer\"\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/auth/profile",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 9,
+      "isPrivate": false,
+      "parentId": "folder_auth"
+    },
+    {
+      "_id": "folder_leave",
+      "_type": "request_group",
+      "name": "Leave Management",
+      "description": "Leave request and approval endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 2,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_request_leave",
+      "_type": "request",
+      "name": "Request Leave",
+      "description": "Create a new leave request\n\nLeave Types: ANNUAL, SICK, MATERNITY, PATERNITY, UNPAID, STUDY, SABBATICAL, COMPASSIONATE, MARRIAGE, PILGRIMAGE\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Leave request submitted successfully\",\n  \"data\": {\n    \"id\": \"leave-uuid\",\n    \"leaveType\": \"ANNUAL\",\n    \"startDate\": \"2026-03-01\",\n    \"endDate\": \"2026-03-05\",\n    \"totalDays\": 5,\n    \"status\": \"PENDING\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/request",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"leaveType\": \"ANNUAL\",\n  \"startDate\": \"2026-03-01\",\n  \"endDate\": \"2026-03-05\",\n  \"reason\": \"Family vacation to beach resort\",\n  \"handoverNotes\": \"All pending tasks delegated to Sarah Johnson. Emergency contact available on phone.\",\n  \"emergencyContact\": \"+1234567890\",\n  \"isHalfDay\": false\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_get_leave_requests",
+      "_type": "request",
+      "name": "Get Leave Requests",
+      "description": "Get all leave requests for current user\n\nQuery Parameters:\n- status: PENDING, APPROVED, REJECTED, CANCELLED\n- page: Page number (default: 1)\n- limit: Items per page (default: 10)\n- startDate: Filter from date\n- endDate: Filter to date\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"requests\": [{\n      \"id\": \"leave-uuid\",\n      \"leaveType\": \"ANNUAL\",\n      \"startDate\": \"2026-03-01\",\n      \"endDate\": \"2026-03-05\",\n      \"totalDays\": 5,\n      \"status\": \"PENDING\",\n      \"reason\": \"Family vacation\"\n    }],\n    \"pagination\": {\n      \"total\": 15,\n      \"page\": 1,\n      \"limit\": 10\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/requests",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "status",
+          "value": "PENDING",
+          "description": "Filter by status: PENDING, APPROVED, REJECTED, CANCELLED"
+        },
+        {
+          "name": "page",
+          "value": "1",
+          "description": "Page number"
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "description": "Items per page"
+        },
+        {
+          "name": "leaveType",
+          "value": "",
+          "description": "Filter by leave type: ANNUAL, SICK, MATERNITY, PATERNITY, UNPAID, etc.",
+          "disabled": true
+        },
+        {
+          "name": "startDate",
+          "value": "",
+          "description": "Filter from date (YYYY-MM-DD)",
+          "disabled": true
+        },
+        {
+          "name": "endDate",
+          "value": "",
+          "description": "Filter to date (YYYY-MM-DD)",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_get_leave_balances",
+      "_type": "request",
+      "name": "Get Leave Balances",
+      "description": "Get leave balances for current user\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"balances\": [\n      {\n        \"leaveType\": \"ANNUAL\",\n        \"total\": 20,\n        \"used\": 5,\n        \"pending\": 3,\n        \"available\": 12\n      },\n      {\n        \"leaveType\": \"SICK\",\n        \"total\": 10,\n        \"used\": 2,\n        \"pending\": 0,\n        \"available\": 8\n      }\n    ]\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/balances",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "description": "Year for balance calculation",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_cancel_leave",
+      "_type": "request",
+      "name": "Cancel Leave",
+      "description": "Cancel a pending or approved leave request\n\nNote: Replace 'leave-id-here' with actual leave request ID\nor use: {{ _.leave_id }}\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Leave request cancelled successfully\"\n}",
+      "url": "{{ _.base_url }}/api/leave/{{ _.leave_id }}/cancel",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"reason\": \"Change of plans - project deadline moved up. Need to be available.\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_approve_leave",
+      "_type": "request",
+      "name": "Approve Leave (Manager/HR)",
+      "description": "Approve a leave request\n\nRequires: MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Leave request approved successfully\",\n  \"data\": {\n    \"id\": \"leave-uuid\",\n    \"status\": \"APPROVED\",\n    \"approvedBy\": \"manager-uuid\",\n    \"approvedAt\": \"2026-02-15T10:30:00Z\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/{{ _.leave_id }}/approve",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"comments\": \"Approved. Hope you have a great vacation! Please ensure all handover is completed.\",\n  \"sendNotification\": true\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_reject_leave",
+      "_type": "request",
+      "name": "Reject Leave (Manager/HR)",
+      "description": "Reject a leave request\n\nRequires: MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Leave request rejected\",\n  \"data\": {\n    \"id\": \"leave-uuid\",\n    \"status\": \"REJECTED\",\n    \"rejectedBy\": \"manager-uuid\",\n    \"rejectedAt\": \"2026-02-15T10:30:00Z\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/{{ _.leave_id }}/reject",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"comments\": \"Cannot approve due to critical project deadlines and staffing requirements. Please reschedule for next month.\",\n  \"sendNotification\": true\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_update_leave_balance",
+      "_type": "request",
+      "name": "Update Leave Balance (HR)",
+      "description": "Update employee leave balance\n\nRequires: HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Leave balance updated successfully\",\n  \"data\": {\n    \"employeeId\": \"emp-uuid\",\n    \"leaveType\": \"ANNUAL\",\n    \"balance\": 20\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/balance/{{ _.employee_id }}",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"leaveType\": \"ANNUAL\",\n  \"balance\": 20,\n  \"year\": 2026,\n  \"reason\": \"Annual leave allocation for 2026\",\n  \"effectiveDate\": \"2026-01-01\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "req_leave_statistics",
+      "_type": "request",
+      "name": "Get Leave Statistics (HR)",
+      "description": "Get leave statistics and analytics\n\nRequires: HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalRequests\": 125,\n    \"pending\": 15,\n    \"approved\": 95,\n    \"rejected\": 10,\n    \"cancelled\": 5,\n    \"byType\": {\n      \"ANNUAL\": 80,\n      \"SICK\": 30,\n      \"UNPAID\": 15\n    },\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"count\": 45},\n      {\"name\": \"Sales\", \"count\": 30}\n    ]\n  }\n}",
+      "url": "{{ _.base_url }}/api/leave/statistics",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "startDate",
+          "value": "2026-01-01",
+          "description": "Start date for statistics (YYYY-MM-DD)"
+        },
+        {
+          "name": "endDate",
+          "value": "2026-12-31",
+          "description": "End date for statistics (YYYY-MM-DD)"
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department ID",
+          "disabled": true
+        },
+        {
+          "name": "leaveType",
+          "value": "",
+          "description": "Filter by leave type",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "parentId": "folder_leave"
+    },
+    {
+      "_id": "folder_payroll",
+      "_type": "request_group",
+      "name": "Payroll",
+      "description": "Payroll processing and payslip management",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 3,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_my_payslips",
+      "_type": "request",
+      "name": "Get My Payslips",
+      "description": "Get payslips for current employee\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"payslips\": [\n      {\n        \"id\": \"payslip-uuid\",\n        \"month\": 2,\n        \"year\": 2026,\n        \"period\": \"February 2026\",\n        \"grossSalary\": 5000.00,\n        \"deductions\": 1200.00,\n        \"netSalary\": 3800.00,\n        \"status\": \"PAID\",\n        \"paidDate\": \"2026-02-28\"\n      }\n    ],\n    \"total\": 12\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/my-payslips",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "description": "Filter by year"
+        },
+        {
+          "name": "month",
+          "value": "2",
+          "description": "Filter by month (1-12)",
+          "disabled": true
+        },
+        {
+          "name": "page",
+          "value": "1",
+          "description": "Page number",
+          "disabled": true
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "description": "Items per page",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_download_payslip",
+      "_type": "request",
+      "name": "Download Payslip",
+      "description": "Download a specific payslip as PDF\n\nResponse: PDF file\nContent-Type: application/pdf\n\nThe payslip PDF includes:\n- Employee details\n- Salary breakdown\n- Deductions (tax, insurance, etc.)\n- Net payment\n- Payment date",
+      "url": "{{ _.base_url }}/api/payroll/download/{{ _.payroll_id }}",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_process_payroll",
+      "_type": "request",
+      "name": "Process Payroll (Finance/HR)",
+      "description": "Process payroll for a specific period\n\nRequires: FINANCE_MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Payroll processed successfully\",\n  \"data\": {\n    \"processedCount\": 50,\n    \"totalGross\": 250000.00,\n    \"totalDeductions\": 62500.00,\n    \"totalNet\": 187500.00,\n    \"month\": 2,\n    \"year\": 2026,\n    \"status\": \"PROCESSED\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/process",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"year\": 2026,\n  \"month\": 2,\n  \"departmentId\": null,\n  \"employeeIds\": [],\n  \"includeBonus\": false,\n  \"bonusAmount\": 0,\n  \"effectiveDate\": \"2026-02-28\",\n  \"notes\": \"Regular monthly payroll for February 2026\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_generate_payslips",
+      "_type": "request",
+      "name": "Generate Payslips (Finance/HR)",
+      "description": "Generate payslips for processed payroll\n\nRequires: FINANCE_MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Payslips generated and emails sent\",\n  \"data\": {\n    \"generatedCount\": 50,\n    \"emailsSent\": 50,\n    \"failed\": 0\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/generate-payslips",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"year\": 2026,\n  \"month\": 2,\n  \"sendEmail\": true,\n  \"emailSubject\": \"Your Payslip for February 2026\",\n  \"includeAttachment\": true,\n  \"departmentId\": null,\n  \"employeeIds\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_get_payroll_list",
+      "_type": "request",
+      "name": "Get Payroll List (Finance/HR)",
+      "description": "Get list of all payroll records\n\nRequires: FINANCE_MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"payrolls\": [\n      {\n        \"id\": \"payroll-uuid\",\n        \"employee\": {\n          \"id\": \"emp-uuid\",\n          \"name\": \"John Doe\",\n          \"employeeCode\": \"EMP001\"\n        },\n        \"month\": 2,\n        \"year\": 2026,\n        \"grossSalary\": 5000.00,\n        \"netSalary\": 3800.00,\n        \"status\": \"PAID\"\n      }\n    ],\n    \"pagination\": {\n      \"total\": 50,\n      \"page\": 1,\n      \"limit\": 10\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/list",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "description": "Filter by year"
+        },
+        {
+          "name": "month",
+          "value": "2",
+          "description": "Filter by month (1-12)"
+        },
+        {
+          "name": "status",
+          "value": "PROCESSED",
+          "description": "Filter by status: DRAFT, PROCESSED, PAID, CANCELLED",
+          "disabled": true
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        },
+        {
+          "name": "employeeId",
+          "value": "",
+          "description": "Filter by employee",
+          "disabled": true
+        },
+        {
+          "name": "page",
+          "value": "1",
+          "description": "Page number"
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "description": "Items per page"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_get_payroll_summary",
+      "_type": "request",
+      "name": "Get Payroll Summary (Finance/HR)",
+      "description": "Get payroll summary and statistics\n\nRequires: FINANCE_MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalEmployees\": 50,\n    \"totalGrossSalary\": 250000.00,\n    \"totalDeductions\": 62500.00,\n    \"totalNetSalary\": 187500.00,\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"total\": 100000.00, \"count\": 20},\n      {\"name\": \"Sales\", \"total\": 75000.00, \"count\": 15}\n    ],\n    \"byStatus\": {\n      \"PAID\": 45,\n      \"PROCESSED\": 5\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/summary",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "description": "Year for summary"
+        },
+        {
+          "name": "month",
+          "value": "2",
+          "description": "Month for summary (1-12)"
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_get_payroll_by_id",
+      "_type": "request",
+      "name": "Get Payroll By ID (Finance/HR)",
+      "description": "Get specific payroll details by ID\n\nRequires: FINANCE_MANAGER or HR_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"payroll-uuid\",\n    \"employee\": {\n      \"id\": \"emp-uuid\",\n      \"name\": \"John Doe\",\n      \"employeeCode\": \"EMP001\",\n      \"department\": \"Engineering\"\n    },\n    \"month\": 2,\n    \"year\": 2026,\n    \"baseSalary\": 5000.00,\n    \"allowances\": {\n      \"housing\": 1000.00,\n      \"transport\": 500.00\n    },\n    \"deductions\": {\n      \"tax\": 1000.00,\n      \"insurance\": 200.00\n    },\n    \"grossSalary\": 6500.00,\n    \"totalDeductions\": 1200.00,\n    \"netSalary\": 5300.00,\n    \"status\": \"PAID\",\n    \"paidDate\": \"2026-02-28\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/{{ _.payroll_id }}",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_update_payroll_status",
+      "_type": "request",
+      "name": "Update Payroll Status (Finance)",
+      "description": "Update payroll status\n\nRequires: FINANCE_MANAGER role\n\nStatuses: DRAFT, PROCESSED, PAID, CANCELLED\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Payroll status updated successfully\",\n  \"data\": {\n    \"id\": \"payroll-uuid\",\n    \"status\": \"PAID\",\n    \"updatedAt\": \"2026-02-28T15:30:00Z\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/{{ _.payroll_id }}/status",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"PAID\",\n  \"notes\": \"Payment completed via bank transfer on 2026-02-28. Transaction ID: TXN123456789\",\n  \"paidDate\": \"2026-02-28\",\n  \"paymentMethod\": \"BANK_TRANSFER\",\n  \"transactionReference\": \"TXN123456789\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "req_generate_bank_file",
+      "_type": "request",
+      "name": "Generate Bank File (Finance)",
+      "description": "Generate bank transfer file for payroll\n\nRequires: FINANCE_MANAGER role\n\nFormats: CSV, XLSX, TXT, XML\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Bank file generated successfully\",\n  \"data\": {\n    \"filename\": \"payroll_2026_02_bank_transfer.csv\",\n    \"downloadUrl\": \"/downloads/bank-files/file-uuid.csv\",\n    \"totalRecords\": 50,\n    \"totalAmount\": 187500.00\n  }\n}",
+      "url": "{{ _.base_url }}/api/payroll/generate-bank-file",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"year\": 2026,\n  \"month\": 2,\n  \"format\": \"CSV\",\n  \"bankCode\": \"BANK001\",\n  \"includeHeaders\": true,\n  \"departmentId\": null,\n  \"employeeIds\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 9,
+      "isPrivate": false,
+      "parentId": "folder_payroll"
+    },
+    {
+      "_id": "folder_reports",
+      "_type": "request_group",
+      "name": "Reports",
+      "description": "Analytics and reporting endpoints - requires admin role",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 4,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_employee_report",
+      "_type": "request",
+      "name": "Employee Report",
+      "description": "Get employee analytics report\n\nRequires: SUPER_ADMIN, HR_MANAGER, or FINANCE_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalEmployees\": 150,\n    \"activeEmployees\": 145,\n    \"inactiveEmployees\": 5,\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"count\": 50},\n      {\"name\": \"Sales\", \"count\": 30},\n      {\"name\": \"HR\", \"count\": 10}\n    ],\n    \"byPosition\": [\n      {\"title\": \"Software Developer\", \"count\": 40},\n      {\"title\": \"Sales Executive\", \"count\": 25}\n    ],\n    \"newHires\": 15,\n    \"resignations\": 5,\n    \"avgTenure\": \"3.5 years\"\n  }\n}",
+      "url": "{{ _.base_url }}/api/reports/employee",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department ID",
+          "disabled": true
+        },
+        {
+          "name": "status",
+          "value": "ACTIVE",
+          "description": "Filter by status: ACTIVE, INACTIVE, ON_LEAVE",
+          "disabled": true
+        },
+        {
+          "name": "startDate",
+          "value": "2026-01-01",
+          "description": "Filter from date (YYYY-MM-DD)",
+          "disabled": true
+        },
+        {
+          "name": "endDate",
+          "value": "2026-12-31",
+          "description": "Filter to date (YYYY-MM-DD)",
+          "disabled": true
+        },
+        {
+          "name": "format",
+          "value": "json",
+          "description": "Export format: json, csv, xlsx, pdf",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_reports"
+    },
+    {
+      "_id": "req_attendance_report",
+      "_type": "request",
+      "name": "Attendance Report",
+      "description": "Get attendance analytics report\n\nRequires: SUPER_ADMIN, HR_MANAGER, or FINANCE_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalWorkingDays\": 20,\n    \"totalAttendance\": 2800,\n    \"avgAttendanceRate\": \"93.33%\",\n    \"totalLate\": 45,\n    \"totalAbsent\": 35,\n    \"totalEarlyLeave\": 20,\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"rate\": \"95%\", \"late\": 10},\n      {\"name\": \"Sales\", \"rate\": \"90%\", \"late\": 15}\n    ],\n    \"topPerformers\": [\n      {\"name\": \"John Doe\", \"rate\": \"100%\"},\n      {\"name\": \"Jane Smith\", \"rate\": \"100%\"}\n    ]\n  }\n}",
+      "url": "{{ _.base_url }}/api/reports/attendance",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "employeeId",
+          "value": "",
+          "description": "Filter by specific employee",
+          "disabled": true
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        },
+        {
+          "name": "startDate",
+          "value": "2026-02-01",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "endDate",
+          "value": "2026-02-28",
+          "description": "End date (YYYY-MM-DD)"
+        },
+        {
+          "name": "includeWeekends",
+          "value": "false",
+          "description": "Include weekend data",
+          "disabled": true
+        },
+        {
+          "name": "format",
+          "value": "json",
+          "description": "Export format: json, csv, xlsx, pdf",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_reports"
+    },
+    {
+      "_id": "req_leave_report",
+      "_type": "request",
+      "name": "Leave Report",
+      "description": "Get leave analytics report\n\nRequires: SUPER_ADMIN, HR_MANAGER, or FINANCE_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalLeaveRequests\": 125,\n    \"approvedLeaves\": 95,\n    \"pendingLeaves\": 15,\n    \"rejectedLeaves\": 10,\n    \"cancelledLeaves\": 5,\n    \"totalDaysTaken\": 450,\n    \"byType\": {\n      \"ANNUAL\": 300,\n      \"SICK\": 100,\n      \"UNPAID\": 50\n    },\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"days\": 180},\n      {\"name\": \"Sales\", \"days\": 150}\n    ],\n    \"avgLeaveDuration\": 3.6\n  }\n}",
+      "url": "{{ _.base_url }}/api/reports/leave",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        },
+        {
+          "name": "leaveType",
+          "value": "",
+          "description": "Filter by leave type: ANNUAL, SICK, MATERNITY, PATERNITY, UNPAID, STUDY, SABBATICAL, COMPASSIONATE, MARRIAGE, PILGRIMAGE",
+          "disabled": true
+        },
+        {
+          "name": "status",
+          "value": "",
+          "description": "Filter by status: PENDING, APPROVED, REJECTED, CANCELLED",
+          "disabled": true
+        },
+        {
+          "name": "startDate",
+          "value": "2026-01-01",
+          "description": "Start date (YYYY-MM-DD)"
+        },
+        {
+          "name": "endDate",
+          "value": "2026-12-31",
+          "description": "End date (YYYY-MM-DD)"
+        },
+        {
+          "name": "format",
+          "value": "json",
+          "description": "Export format: json, csv, xlsx, pdf",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_reports"
+    },
+    {
+      "_id": "req_payroll_report",
+      "_type": "request",
+      "name": "Payroll Report",
+      "description": "Get payroll analytics report\n\nRequires: SUPER_ADMIN, HR_MANAGER, or FINANCE_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"totalEmployees\": 150,\n    \"totalGrossSalary\": 750000.00,\n    \"totalDeductions\": 187500.00,\n    \"totalNetSalary\": 562500.00,\n    \"avgGrossSalary\": 5000.00,\n    \"avgNetSalary\": 3750.00,\n    \"byDepartment\": [\n      {\"name\": \"Engineering\", \"gross\": 300000.00, \"net\": 225000.00},\n      {\"name\": \"Sales\", \"gross\": 225000.00, \"net\": 168750.00}\n    ],\n    \"deductionBreakdown\": {\n      \"tax\": 150000.00,\n      \"insurance\": 30000.00,\n      \"pension\": 7500.00\n    }\n  }\n}",
+      "url": "{{ _.base_url }}/api/reports/payroll",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "description": "Year for report"
+        },
+        {
+          "name": "month",
+          "value": "2",
+          "description": "Month for report (1-12)",
+          "disabled": true
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        },
+        {
+          "name": "compareWithPrevious",
+          "value": "true",
+          "description": "Compare with previous period",
+          "disabled": true
+        },
+        {
+          "name": "format",
+          "value": "json",
+          "description": "Export format: json, csv, xlsx, pdf",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_reports"
+    },
+    {
+      "_id": "req_dashboard_data",
+      "_type": "request",
+      "name": "Dashboard Data",
+      "description": "Get dashboard statistics and KPIs\n\nRequires: SUPER_ADMIN, HR_MANAGER, or FINANCE_MANAGER role\n\nExample Response:\n{\n  \"success\": true,\n  \"data\": {\n    \"overview\": {\n      \"totalEmployees\": 150,\n      \"activeEmployees\": 145,\n      \"onLeaveToday\": 5,\n      \"newHiresThisMonth\": 8\n    },\n    \"attendance\": {\n      \"presentToday\": 140,\n      \"absentToday\": 5,\n      \"lateToday\": 3,\n      \"avgAttendanceRate\": \"96.7%\"\n    },\n    \"leave\": {\n      \"pendingRequests\": 12,\n      \"approvedThisMonth\": 28,\n      \"totalDaysThisMonth\": 85\n    },\n    \"payroll\": {\n      \"lastProcessed\": \"2026-01-31\",\n      \"totalPaidLastMonth\": 562500.00,\n      \"nextPayrollDue\": \"2026-02-28\"\n    },\n    \"recentActivities\": [\n      {\"type\": \"LEAVE_APPROVED\", \"employee\": \"John Doe\", \"timestamp\": \"2026-02-15T10:30:00Z\"}\n    ]\n  }\n}",
+      "url": "{{ _.base_url }}/api/reports/dashboard",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "date",
+          "value": "",
+          "description": "Specific date for dashboard data (default: today)",
+          "disabled": true
+        },
+        {
+          "name": "departmentId",
+          "value": "",
+          "description": "Filter by department",
+          "disabled": true
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_reports"
+    },
+    {
+      "_id": "folder_employees",
+      "_type": "request_group",
+      "name": "Employees",
+      "description": "Employee management endpoints with complete CRUD operations",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 5,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_create_employee",
+      "_type": "request",
+      "name": "Create Employee",
+      "description": "Create a new employee (HR/Admin only)\n\nExample Response:\n{\n  \"success\": true,\n  \"message\": \"Employee created successfully\",\n  \"data\": { employee object }\n}",
+      "url": "{{ _.base_url }}/api/employees",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"userId\": \"{{ _.user_id }}\",\n  \"employeeCode\": \"EMP001\",\n  \"departmentId\": \"dept-uuid\",\n  \"managerId\": \"manager-employee-uuid\",\n  \"position\": \"Software Engineer\",\n  \"dateOfJoining\": \"2026-02-15\",\n  \"salary\": 75000,\n  \"employmentType\": \"FULL_TIME\",\n  \"workLocation\": \"New York Office\",\n  \"status\": \"ACTIVE\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_get_all_employees",
+      "_type": "request",
+      "name": "Get All Employees",
+      "description": "Get all employees with filters and pagination\n\nQuery parameters: departmentId, status, search, page, limit",
+      "url": "{{ _.base_url }}/api/employees?page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_get_employee_stats",
+      "_type": "request",
+      "name": "Get Employee Statistics",
+      "description": "Get employee statistics (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/employees/stats",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_get_employee_hierarchy",
+      "_type": "request",
+      "name": "Get Employee Hierarchy",
+      "description": "Get employee organizational hierarchy",
+      "url": "{{ _.base_url }}/api/employees/hierarchy",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_get_employee_by_id",
+      "_type": "request",
+      "name": "Get Employee By ID",
+      "description": "Get specific employee details by ID",
+      "url": "{{ _.base_url }}/api/employees/{{ _.employee_id }}",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_update_employee",
+      "_type": "request",
+      "name": "Update Employee",
+      "description": "Update employee information (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/employees/{{ _.employee_id }}",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"position\": \"Senior Software Engineer\",\n  \"salary\": 85000,\n  \"departmentId\": \"dept-uuid\",\n  \"managerId\": \"manager-employee-uuid\",\n  \"workLocation\": \"San Francisco Office\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_update_employee_status",
+      "_type": "request",
+      "name": "Update Employee Status",
+      "description": "Update employee status (HR/Admin only)\n\nStatus values: ACTIVE, ON_LEAVE, SUSPENDED, TERMINATED",
+      "url": "{{ _.base_url }}/api/employees/{{ _.employee_id }}/status",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"ON_LEAVE\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "req_delete_employee",
+      "_type": "request",
+      "name": "Delete Employee",
+      "description": "Delete employee (Admin only) - Soft delete",
+      "url": "{{ _.base_url }}/api/employees/{{ _.employee_id }}",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "parentId": "folder_employees"
+    },
+    {
+      "_id": "folder_attendance",
+      "_type": "request_group",
+      "name": "Attendance",
+      "description": "Attendance tracking and management endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 6,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_clock_in",
+      "_type": "request",
+      "name": "Clock In",
+      "description": "Clock in for the day",
+      "url": "{{ _.base_url }}/api/attendance/clock-in",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"location\": \"New York Office\",\n  \"device\": \"Mobile App\",\n  \"notes\": \"Starting workday\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_clock_out",
+      "_type": "request",
+      "name": "Clock Out",
+      "description": "Clock out for the day",
+      "url": "{{ _.base_url }}/api/attendance/clock-out",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"notes\": \"Completed tasks for the day\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_get_today_attendance",
+      "_type": "request",
+      "name": "Get Today's Attendance",
+      "description": "Get today's attendance status",
+      "url": "{{ _.base_url }}/api/attendance/today",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_get_my_attendance_history",
+      "_type": "request",
+      "name": "Get My Attendance History",
+      "description": "Get my attendance history",
+      "url": "{{ _.base_url }}/api/attendance/my-history?startDate=2026-02-01&endDate=2026-02-28",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "startDate",
+          "value": "2026-02-01",
+          "disabled": false
+        },
+        {
+          "name": "endDate",
+          "value": "2026-02-28",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_get_team_attendance",
+      "_type": "request",
+      "name": "Get Team Attendance",
+      "description": "Get team attendance (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/attendance/team?date=2026-02-15",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "date",
+          "value": "2026-02-15",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_mark_attendance",
+      "_type": "request",
+      "name": "Mark Attendance",
+      "description": "Mark attendance for employee (HR only)",
+      "url": "{{ _.base_url }}/api/attendance/mark",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"employeeId\": \"{{ _.employee_id }}\",\n  \"date\": \"2026-02-15\",\n  \"status\": \"PRESENT\",\n  \"clockIn\": \"09:00:00\",\n  \"clockOut\": \"17:00:00\",\n  \"notes\": \"Marked by HR\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "req_get_attendance_report",
+      "_type": "request",
+      "name": "Get Attendance Report",
+      "description": "Get attendance report (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/attendance/report?startDate=2026-02-01&endDate=2026-02-28",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "startDate",
+          "value": "2026-02-01",
+          "disabled": false
+        },
+        {
+          "name": "endDate",
+          "value": "2026-02-28",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_attendance"
+    },
+    {
+      "_id": "folder_departments",
+      "_type": "request_group",
+      "name": "Departments",
+      "description": "Department management with hierarchy support",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 7,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_create_department",
+      "_type": "request",
+      "name": "Create Department",
+      "description": "Create a new department (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/departments",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Engineering\",\n  \"code\": \"ENG\",\n  \"description\": \"Software Engineering Department\",\n  \"parentId\": null,\n  \"managerId\": \"{{ _.employee_id }}\",\n  \"budget\": 1000000,\n  \"location\": \"San Francisco\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_get_all_departments",
+      "_type": "request",
+      "name": "Get All Departments",
+      "description": "Get all departments with optional filters",
+      "url": "{{ _.base_url }}/api/departments",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_get_department_stats",
+      "_type": "request",
+      "name": "Get Department Statistics",
+      "description": "Get department statistics (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/departments/stats",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_get_department_hierarchy",
+      "_type": "request",
+      "name": "Get Department Hierarchy",
+      "description": "Get department organizational hierarchy",
+      "url": "{{ _.base_url }}/api/departments/hierarchy",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_get_department_by_id",
+      "_type": "request",
+      "name": "Get Department By ID",
+      "description": "Get specific department details",
+      "url": "{{ _.base_url }}/api/departments/dept-uuid",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_update_department",
+      "_type": "request",
+      "name": "Update Department",
+      "description": "Update department information (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/departments/dept-uuid",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Software Engineering\",\n  \"description\": \"Updated description\",\n  \"budget\": 1200000,\n  \"location\": \"San Francisco HQ\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "req_delete_department",
+      "_type": "request",
+      "name": "Delete Department",
+      "description": "Delete department (Admin only)",
+      "url": "{{ _.base_url }}/api/departments/dept-uuid",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_departments"
+    },
+    {
+      "_id": "folder_documents",
+      "_type": "request_group",
+      "name": "Documents",
+      "description": "Document management and verification endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 8,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_upload_document",
+      "_type": "request",
+      "name": "Upload Document",
+      "description": "Upload a document",
+      "url": "{{ _.base_url }}/api/documents",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"type\": \"ID_PROOF\",\n  \"title\": \"Passport\",\n  \"fileUrl\": \"https://storage.example.com/docs/passport.pdf\",\n  \"fileSize\": 1024000,\n  \"mimeType\": \"application/pdf\",\n  \"expiryDate\": \"2030-12-31\",\n  \"notes\": \"Valid passport\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_get_all_documents",
+      "_type": "request",
+      "name": "Get All Documents",
+      "description": "Get all documents (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/documents?page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_get_my_documents",
+      "_type": "request",
+      "name": "Get My Documents",
+      "description": "Get my uploaded documents",
+      "url": "{{ _.base_url }}/api/documents/my-documents",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_get_document_by_id",
+      "_type": "request",
+      "name": "Get Document By ID",
+      "description": "Get specific document details",
+      "url": "{{ _.base_url }}/api/documents/doc-uuid",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_update_document",
+      "_type": "request",
+      "name": "Update Document",
+      "description": "Update document information",
+      "url": "{{ _.base_url }}/api/documents/doc-uuid",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Updated Passport\",\n  \"expiryDate\": \"2031-12-31\",\n  \"notes\": \"Renewed passport\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_verify_document",
+      "_type": "request",
+      "name": "Verify Document",
+      "description": "Verify document (HR/Admin only)\n\nStatus values: VERIFIED, REJECTED",
+      "url": "{{ _.base_url }}/api/documents/doc-uuid/verify",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"VERIFIED\",\n  \"notes\": \"Document verified successfully\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "req_delete_document",
+      "_type": "request",
+      "name": "Delete Document",
+      "description": "Delete document (Soft delete)",
+      "url": "{{ _.base_url }}/api/documents/doc-uuid",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_documents"
+    },
+    {
+      "_id": "folder_notifications",
+      "_type": "request_group",
+      "name": "Notifications",
+      "description": "User notification management endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 9,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_get_my_notifications",
+      "_type": "request",
+      "name": "Get My Notifications",
+      "description": "Get my notifications with pagination",
+      "url": "{{ _.base_url }}/api/notifications?page=1&limit=20",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "20",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_notifications"
+    },
+    {
+      "_id": "req_get_unread_count",
+      "_type": "request",
+      "name": "Get Unread Count",
+      "description": "Get unread notification count",
+      "url": "{{ _.base_url }}/api/notifications/unread-count",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_notifications"
+    },
+    {
+      "_id": "req_mark_notification_read",
+      "_type": "request",
+      "name": "Mark Notification as Read",
+      "description": "Mark a notification as read",
+      "url": "{{ _.base_url }}/api/notifications/notif-uuid/read",
+      "method": "PATCH",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_notifications"
+    },
+    {
+      "_id": "req_mark_all_notifications_read",
+      "_type": "request",
+      "name": "Mark All Notifications as Read",
+      "description": "Mark all notifications as read",
+      "url": "{{ _.base_url }}/api/notifications/mark-all-read",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_notifications"
+    },
+    {
+      "_id": "req_delete_notification",
+      "_type": "request",
+      "name": "Delete Notification",
+      "description": "Delete a notification",
+      "url": "{{ _.base_url }}/api/notifications/notif-uuid",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_notifications"
+    },
+    {
+      "_id": "folder_holidays",
+      "_type": "request_group",
+      "name": "Holidays",
+      "description": "Holiday calendar management endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 10,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_create_holiday",
+      "_type": "request",
+      "name": "Create Holiday",
+      "description": "Create a new holiday (HR/Admin only)\n\nType values: NATIONAL, COMPANY, FESTIVAL, OPTIONAL",
+      "url": "{{ _.base_url }}/api/holidays",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Independence Day\",\n  \"date\": \"2026-07-04\",\n  \"type\": \"NATIONAL\",\n  \"description\": \"National Independence Day celebration\",\n  \"isRecurring\": true,\n  \"applicableDepartments\": []\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "req_get_all_holidays",
+      "_type": "request",
+      "name": "Get All Holidays",
+      "description": "Get all holidays with optional year filter",
+      "url": "{{ _.base_url }}/api/holidays?year=2026",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "year",
+          "value": "2026",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "req_get_upcoming_holidays",
+      "_type": "request",
+      "name": "Get Upcoming Holidays",
+      "description": "Get upcoming holidays",
+      "url": "{{ _.base_url }}/api/holidays/upcoming",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "req_get_holiday_by_id",
+      "_type": "request",
+      "name": "Get Holiday By ID",
+      "description": "Get specific holiday details",
+      "url": "{{ _.base_url }}/api/holidays/holiday-uuid",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "req_update_holiday",
+      "_type": "request",
+      "name": "Update Holiday",
+      "description": "Update holiday information (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/holidays/holiday-uuid",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Independence Day (Updated)\",\n  \"description\": \"Updated description\",\n  \"type\": \"NATIONAL\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "req_delete_holiday",
+      "_type": "request",
+      "name": "Delete Holiday",
+      "description": "Delete holiday (HR/Admin only)",
+      "url": "{{ _.base_url }}/api/holidays/holiday-uuid",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_holidays"
+    },
+    {
+      "_id": "folder_timesheets",
+      "_type": "request_group",
+      "name": "Timesheets",
+      "description": "Weekly timesheet submission and approval endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 11,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_submit_timesheet",
+      "_type": "request",
+      "name": "Submit Timesheet",
+      "description": "Submit a weekly timesheet\n\nStatus values: DRAFT, SUBMITTED, APPROVED, REJECTED",
+      "url": "{{ _.base_url }}/api/timesheets",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"weekStartDate\": \"2026-02-10\",\n  \"weekEndDate\": \"2026-02-16\",\n  \"regularHours\": 40,\n  \"overtimeHours\": 5,\n  \"notes\": \"Worked on project X and bug fixes\",\n  \"status\": \"SUBMITTED\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_get_my_timesheets",
+      "_type": "request",
+      "name": "Get My Timesheets",
+      "description": "Get my timesheets",
+      "url": "{{ _.base_url }}/api/timesheets/my-timesheets?page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_get_all_timesheets",
+      "_type": "request",
+      "name": "Get All Timesheets",
+      "description": "Get all timesheets (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/timesheets/all?status=SUBMITTED&page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "status",
+          "value": "SUBMITTED",
+          "disabled": true
+        },
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_get_timesheet_by_id",
+      "_type": "request",
+      "name": "Get Timesheet By ID",
+      "description": "Get specific timesheet details",
+      "url": "{{ _.base_url }}/api/timesheets/timesheet-uuid",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_update_timesheet",
+      "_type": "request",
+      "name": "Update Timesheet",
+      "description": "Update timesheet (draft only)",
+      "url": "{{ _.base_url }}/api/timesheets/timesheet-uuid",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"regularHours\": 42,\n  \"overtimeHours\": 3,\n  \"notes\": \"Updated hours and notes\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_approve_timesheet",
+      "_type": "request",
+      "name": "Approve Timesheet",
+      "description": "Approve timesheet (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/timesheets/timesheet-uuid/approve",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"notes\": \"Approved - hours look good\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "req_reject_timesheet",
+      "_type": "request",
+      "name": "Reject Timesheet",
+      "description": "Reject timesheet (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/timesheets/timesheet-uuid/reject",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"notes\": \"Hours don't match project logs\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_timesheets"
+    },
+    {
+      "_id": "folder_performance",
+      "_type": "request_group",
+      "name": "Performance",
+      "description": "Performance review lifecycle management endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 12,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_create_performance_review",
+      "_type": "request",
+      "name": "Create Performance Review",
+      "description": "Create a new performance review (Manager/HR only)\n\nStatus: PENDING, SELF_REVIEW, MANAGER_REVIEW, HR_REVIEW, COMPLETED",
+      "url": "{{ _.base_url }}/api/performance",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"employeeId\": \"{{ _.employee_id }}\",\n  \"reviewerId\": \"reviewer-employee-uuid\",\n  \"reviewPeriodStart\": \"2025-08-01\",\n  \"reviewPeriodEnd\": \"2026-01-31\",\n  \"reviewType\": \"ANNUAL\",\n  \"dueDate\": \"2026-02-28\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_get_all_performance_reviews",
+      "_type": "request",
+      "name": "Get All Performance Reviews",
+      "description": "Get all performance reviews (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/performance?status=PENDING&page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "status",
+          "value": "PENDING",
+          "disabled": true
+        },
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_get_my_performance_reviews",
+      "_type": "request",
+      "name": "Get My Performance Reviews",
+      "description": "Get my performance reviews (as employee)",
+      "url": "{{ _.base_url }}/api/performance/my-reviews",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_get_reviews_to_conduct",
+      "_type": "request",
+      "name": "Get Reviews to Conduct",
+      "description": "Get reviews to conduct (as reviewer)",
+      "url": "{{ _.base_url }}/api/performance/to-conduct",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_get_performance_review_by_id",
+      "_type": "request",
+      "name": "Get Performance Review By ID",
+      "description": "Get specific performance review details",
+      "url": "{{ _.base_url }}/api/performance/review-uuid",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_submit_self_review",
+      "_type": "request",
+      "name": "Submit Self Review",
+      "description": "Submit self review (1-5 rating scale)",
+      "url": "{{ _.base_url }}/api/performance/review-uuid/self-review",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"selfRating\": 4,\n  \"selfComments\": \"I have successfully delivered all assigned projects on time and contributed to team knowledge sharing sessions.\",\n  \"achievements\": \"Completed 5 major features, mentored 2 junior developers\",\n  \"areasOfImprovement\": \"Want to improve leadership skills\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_submit_manager_review",
+      "_type": "request",
+      "name": "Submit Manager Review",
+      "description": "Submit manager review (Manager/HR only)",
+      "url": "{{ _.base_url }}/api/performance/review-uuid/manager-review",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"managerRating\": 4,\n  \"managerComments\": \"Excellent performance throughout the review period. Consistently delivers high-quality work.\",\n  \"strengths\": \"Technical expertise, teamwork, problem-solving\",\n  \"weaknesses\": \"Time management could be improved\",\n  \"recommendations\": \"Ready for senior role\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 7,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_complete_performance_review",
+      "_type": "request",
+      "name": "Complete Performance Review",
+      "description": "Complete performance review (HR only)",
+      "url": "{{ _.base_url }}/api/performance/review-uuid/complete",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"finalRating\": 4,\n  \"hrComments\": \"Review completed. Performance meets expectations.\",\n  \"salaryAdjustment\": 5000,\n  \"promotionRecommended\": false\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 8,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "req_delete_performance_review",
+      "_type": "request",
+      "name": "Delete Performance Review",
+      "description": "Delete performance review (HR only)",
+      "url": "{{ _.base_url }}/api/performance/review-uuid",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 9,
+      "isPrivate": false,
+      "parentId": "folder_performance"
+    },
+    {
+      "_id": "folder_users",
+      "_type": "request_group",
+      "name": "Users",
+      "description": "User administration endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 13,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_get_all_users",
+      "_type": "request",
+      "name": "Get All Users",
+      "description": "Get all users (Admin/HR only)",
+      "url": "{{ _.base_url }}/api/users?page=1&limit=10",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "10",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "req_get_user_stats",
+      "_type": "request",
+      "name": "Get User Statistics",
+      "description": "Get user statistics (Admin/HR only)",
+      "url": "{{ _.base_url }}/api/users/stats",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "req_get_user_by_id",
+      "_type": "request",
+      "name": "Get User By ID",
+      "description": "Get specific user details (Admin/HR only)",
+      "url": "{{ _.base_url }}/api/users/{{ _.user_id }}",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "req_update_user",
+      "_type": "request",
+      "name": "Update User",
+      "description": "Update user information (Admin only)\n\nRole values: SUPER_ADMIN, HR_MANAGER, DEPARTMENT_MANAGER, FINANCE_MANAGER, EMPLOYEE",
+      "url": "{{ _.base_url }}/api/users/{{ _.user_id }}",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"role\": \"HR_MANAGER\",\n  \"isActive\": true\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "req_reset_user_password",
+      "_type": "request",
+      "name": "Reset User Password",
+      "description": "Reset user password (Admin only)",
+      "url": "{{ _.base_url }}/api/users/{{ _.user_id }}/reset-password",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"newPassword\": \"NewSecurePass123!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "req_delete_user",
+      "_type": "request",
+      "name": "Delete User",
+      "description": "Delete user (Admin only) - Soft delete",
+      "url": "{{ _.base_url }}/api/users/{{ _.user_id }}",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "parentId": "folder_users"
+    },
+    {
+      "_id": "folder_dashboard",
+      "_type": "request_group",
+      "name": "Dashboard",
+      "description": "Role-specific dashboard data endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 14,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_get_dashboard_overview",
+      "_type": "request",
+      "name": "Get Dashboard Overview",
+      "description": "Get dashboard overview for all roles",
+      "url": "{{ _.base_url }}/api/dashboard/overview",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_dashboard"
+    },
+    {
+      "_id": "req_get_employee_dashboard",
+      "_type": "request",
+      "name": "Get Employee Dashboard",
+      "description": "Get employee-specific dashboard data",
+      "url": "{{ _.base_url }}/api/dashboard/employee",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "parentId": "folder_dashboard"
+    },
+    {
+      "_id": "req_get_manager_dashboard",
+      "_type": "request",
+      "name": "Get Manager Dashboard",
+      "description": "Get manager-specific dashboard data (Manager only)",
+      "url": "{{ _.base_url }}/api/dashboard/manager",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "parentId": "folder_dashboard"
+    },
+    {
+      "_id": "req_get_hr_dashboard",
+      "_type": "request",
+      "name": "Get HR Dashboard",
+      "description": "Get HR-specific dashboard data (HR only)",
+      "url": "{{ _.base_url }}/api/dashboard/hr",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "parentId": "folder_dashboard"
+    },
+    {
+      "_id": "folder_health",
+      "_type": "request_group",
+      "name": "Health & System",
+      "description": "System health and status checks",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 15,
+      "parentId": "wrk_hrms"
+    },
+    {
+      "_id": "req_health_check",
+      "_type": "request",
+      "name": "Health Check",
+      "description": "Check API health status\n\nPublic endpoint - No authentication required\n\nExample Response:\n{\n  \"status\": \"OK\",\n  \"timestamp\": \"2026-02-15T12:34:56.789Z\",\n  \"uptime\": 123456.789,\n  \"environment\": \"development\",\n  \"version\": \"1.0.0\",\n  \"services\": {\n    \"database\": \"connected\",\n    \"redis\": \"connected\",\n    \"email\": \"available\"\n  }\n}",
+      "url": "{{ _.base_url }}/health",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "parentId": "folder_health"
+    }
+  ]
+}
